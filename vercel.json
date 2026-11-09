@@ -1,0 +1,87 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/dyzaro-pulse-front-end-performance-optimization",
+      "destination": "/products/dyzaro-pulse-front-end-performance-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/dyzaro-pulse-front-end-performance-optimization/",
+      "destination": "/products/dyzaro-pulse-front-end-performance-optimization/",
+      "permanent": true
+    },
+    {
+      "source": "/dyzaro-pulse-thread-dump-heap-memory-analysis",
+      "destination": "/products/dyzaro-pulse-thread-dump-heap-memory-analysis/",
+      "permanent": true
+    },
+    {
+      "source": "/dyzaro-pulse-thread-dump-heap-memory-analysis/",
+      "destination": "/products/dyzaro-pulse-thread-dump-heap-memory-analysis/",
+      "permanent": true
+    },
+    {
+      "source": "/dyzaro-pulse-oracle-db-performance",
+      "destination": "/products/dyzaro-pulse-oracle-db-performance/",
+      "permanent": true
+    },
+    {
+      "source": "/dyzaro-pulse-oracle-db-performance/",
+      "destination": "/products/dyzaro-pulse-oracle-db-performance/",
+      "permanent": true
+    },
+    {
+      "source": "/product/dyzaro-monitoring-infrastructure-jvms-db-monitoring",
+      "destination": "/products/dyzaro-monitoring-infrastructure-jvms-db-monitoring/",
+      "permanent": true
+    },
+    {
+      "source": "/product/dyzaro-monitoring-infrastructure-jvms-db-monitoring/",
+      "destination": "/products/dyzaro-monitoring-infrastructure-jvms-db-monitoring/",
+      "permanent": true
+    },
+    {
+      "source": "/product/dyzaro-aptimyze",
+      "destination": "/products/dyzaro-aptimyze/",
+      "permanent": true
+    },
+    {
+      "source": "/product/dyzaro-aptimyze/",
+      "destination": "/products/dyzaro-aptimyze/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/%22",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/feed/:path*",
+      "destination": "/blog/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/wp-content/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
