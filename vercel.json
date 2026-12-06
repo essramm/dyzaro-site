@@ -75,6 +75,14 @@
   ],
   "rewrites": [
     {
+      "source": "/thread-dump-analyzer/",
+      "destination": "https://dumpanalyzer.vercel.app/thread-dump-analyzer/"
+    },
+    {
+      "source": "/thread-dump-analyzer",
+      "destination": "https://dumpanalyzer.vercel.app/thread-dump-analyzer/"
+    },
+    {
       "source": "/thread-dump-analyzer/:path*",
       "destination": "https://dumpanalyzer.vercel.app/thread-dump-analyzer/:path*"
     }
