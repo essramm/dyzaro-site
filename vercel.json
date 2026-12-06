@@ -73,6 +73,12 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/thread-dump-analyzer/:path*",
+      "destination": "https://dumpanalyzer.vercel.app/thread-dump-analyzer/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/wp-content/(.*)",
