@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent test page</title>
+<style>
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2a33; background: #f4f6f5; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 120px; }
+  h1 { font-size: 1.7rem; margin: 0 0 6px; }
+  .muted { color: #5d6c76; }
+  .card { background: #fff; border: 1px solid #d7dfe1; border-radius: 10px; padding: 18px 20px; margin-top: 22px; }
+  .status { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .pill { font-size: .8rem; padding: 2px 9px; border-radius: 999px; background: #e6f0d6; color: #3d5c10; }
+  .pill.warn { background: #fdecea; color: #8a1f17; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 120px; font: 13px/1.4 ui-monospace, monospace; border: 1px solid #c9d3d6; border-radius: 6px; padding: 10px; margin-top: 8px; }
+  button { font: inherit; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer; margin-top: 10px; margin-right: 8px; }
+  .primary { background: #1d2a33; color: #fff; }
+  .ghost { background: #e7ecec; }
+  #msg { font-size: .9rem; margin-top: 8px; }
+  ol { padding-left: 20px; margin: 8px 0 0; } li { margin: 4px 0; }
+  code { font: 13px ui-monospace, monospace; background: #eef2f2; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Agent test page</h1>
+  <p class="muted">A private page for trying agents built in the Argovaa agent builder before they go on real pages. It isn't linked from the site, and search engines are told to skip it. Your customers never see it.</p>
+
+  <div class="card">
+    <div class="status"><strong>Agent on this page:</strong> <span id="name">loading…</span> <span id="state" class="pill">default</span></div>
+    <p class="muted" style="margin:6px 0 0">The chat button is in the bottom-right corner.</p>
+  </div>
+
+  <div class="card">
+    <strong>Try a different agent</strong>
+    <p class="muted" style="margin:4px 0 0">Paste the whole embed code from the builder's Deploy step. It stays in this browser only; reload or open in another browser and you are back to the default agent.</p>
+    <textarea id="code" placeholder='<script src="https://www.argovaa.com/widget.js" data-agent="ag1.…" defer></script>'></textarea>
+    <button class="primary" id="use">Load this agent</button>
+    <button class="ghost" id="reset">Back to the default agent</button>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <strong>How to test an agent</strong>
+    <ol>
+      <li>Build it at <a href="https://www.argovaa.com/agent-builder.html" target="_blank" rel="noopener">www.argovaa.com/agent-builder.html</a> and enter <code>neuzi.com</code> as its website. Agents only answer on the website they were built for.</li>
+      <li>Paste its embed code above and click <em>Load this agent</em>.</li>
+      <li>Open this page in a private (incognito) window to see exactly what a visitor sees.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+(function () {
+  // Default: the builder's "Test Shop Assistant" (a made-up bike shop), locked to neuzi.com.
+  var DEFAULT_AGENT = 'ag1.paktDHpnzP0KREAWcX2HD4oTp_7MllvWLGJ3YnT7gzvMCT9rocTvjYRTQkrW8-3JAmKtBClQ5i-PQUf2io65pfY4GESQb3mgKvUyqMhpJH6WU3oHyfKVbhZ95tCLHoi8Mw22RVReUIkhA5Pnn2Ps25BuN2ErciyTzIzEv13YvQSaRFj73ouehTL-M9HzQKlYWJYqGMnOuV3eKS-G-x6SSpimlCJ469p-TaTgqdEYJ7w80EEV6VNxFQX48YolPM1JCKlDrhqKejKO9IB32WexQ0WRRz3gKD39qcmzf7V1v7HwGGZ1cPgeVwXj2V33vR7ODRvTbLCv2sPVGrLw6Hy_bwXMi8zhAUBtdJDe8WzIiR5mobpbvuEeZcR2pS_aB1exK644bh32GUb0erWIKdnLhIuQ5m4BwyBfCw3st8mDVLHMYLXlILEQM7W-vIwevVKALDMlNR6VCfGnTMCmNiuukKrZrY-6mYkHND72ORRW7qAFSiZqpo3tNmR4yto';
+  var PROD = 'https://www.argovaa.com/widget.js';
+  var KEY = 'neuzi-agent-test';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
+  var agent = (saved && saved.agent) || DEFAULT_AGENT;
+  if (saved) { $('state').textContent = 'pasted'; }
+
+  // Ask the agent service for the agent's name, to show which one is loaded and whether it works here.
+  fetch('https://www.argovaa.com/api/agent-run?agent=' + encodeURIComponent(agent))
+    .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+    .then(function (a) { $('name').textContent = a.name; })
+    .catch(function () {
+      $('name').textContent = 'not recognised';
+      $('state').textContent = 'check the code'; $('state').className = 'pill warn';
+    });
+
+  var s = document.createElement('script');
+  s.src = PROD; s.defer = true; s.setAttribute('data-agent', agent);
+  document.body.appendChild(s);
+
+  $('use').onclick = function () {
+    var code = $('code').value;
+    var m = code.match(/data-agent="(ag1\.[A-Za-z0-9_-]+)"/) || code.match(/\b(ag1\.[A-Za-z0-9_-]{40,})/);
+    var src = (code.match(/src="([^"]+)"/) || [])[1] || '';
+    if (!m) { $('msg').textContent = 'Could not find an agent key (it starts with "ag1.") in that code.'; return; }
+    var note = src && src !== PROD ? ' Note: that code points at ' + src + ', which visitors may not be able to load; this page uses www.argovaa.com instead.' : '';
+    try { sessionStorage.setItem(KEY, JSON.stringify({ agent: m[1] })); } catch (e) {}
+    $('msg').textContent = 'Loading…' + note;
+    setTimeout(function () { location.reload(); }, note ? 2500 : 200);
+  };
+  $('reset').onclick = function () { try { sessionStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+})();
+</script>
+</body>
+</html>
