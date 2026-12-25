@@ -36,7 +36,7 @@
   <div class="card">
     <strong>Try a different agent</strong>
     <p class="muted" style="margin:4px 0 0">Paste the whole embed code from the builder's Deploy step. It stays in this browser only; reload or open in another browser and you are back to the default agent.</p>
-    <textarea id="code" placeholder='<script src="https://www.argovaa.com/widget.js" data-agent="ag1.…" defer></script>'></textarea>
+    <textarea id="code" placeholder='<script src="https://www.skalelabs.ai/widget.js" data-agent="ag1.…" defer></script>'></textarea>
     <button class="primary" id="use">Load this agent</button>
     <button class="ghost" id="reset">Back to the default agent</button>
     <div id="msg"></div>
@@ -45,7 +45,7 @@
   <div class="card">
     <strong>How to test an agent</strong>
     <ol>
-      <li>Build it at <a href="https://www.argovaa.com/agent-builder.html" target="_blank" rel="noopener">www.argovaa.com/agent-builder.html</a> and enter <code>neuzi.com</code> as its website. Agents only answer on the website they were built for.</li>
+      <li>Build it at <a href="https://www.skalelabs.ai/agent-builder.html" target="_blank" rel="noopener">www.skalelabs.ai/agent-builder.html</a> or <a href="https://www.argovaa.com/agent-builder.html" target="_blank" rel="noopener">www.argovaa.com/agent-builder.html</a> and enter <code>neuzi.com</code> as its website. Agents only answer on the website they were built for.</li>
       <li>Paste its embed code above and click <em>Load this agent</em>.</li>
       <li>Open this page in a private (incognito) window to see exactly what a visitor sees.</li>
     </ol>
@@ -54,37 +54,42 @@
 
 <script>
 (function () {
-  // Default: the builder's "Test Shop Assistant" (a made-up bike shop), locked to neuzi.com.
-  var DEFAULT_AGENT = 'ag1.paktDHpnzP0KREAWcX2HD4oTp_7MllvWLGJ3YnT7gzvMCT9rocTvjYRTQkrW8-3JAmKtBClQ5i-PQUf2io65pfY4GESQb3mgKvUyqMhpJH6WU3oHyfKVbhZ95tCLHoi8Mw22RVReUIkhA5Pnn2Ps25BuN2ErciyTzIzEv13YvQSaRFj73ouehTL-M9HzQKlYWJYqGMnOuV3eKS-G-x6SSpimlCJ469p-TaTgqdEYJ7w80EEV6VNxFQX48YolPM1JCKlDrhqKejKO9IB32WexQ0WRRz3gKD39qcmzf7V1v7HwGGZ1cPgeVwXj2V33vR7ODRvTbLCv2sPVGrLw6Hy_bwXMi8zhAUBtdJDe8WzIiR5mobpbvuEeZcR2pS_aB1exK644bh32GUb0erWIKdnLhIuQ5m4BwyBfCw3st8mDVLHMYLXlILEQM7W-vIwevVKALDMlNR6VCfGnTMCmNiuukKrZrY-6mYkHND72ORRW7qAFSiZqpo3tNmR4yto';
-  var PROD = 'https://www.argovaa.com/widget.js';
+  // Default: the MR2 knowledge base agent built in the Skale Labs builder.
+  var DEFAULT_AGENT = 'ag1.Dhr4zE7F1h22696CVLLcrVuKkw-MzMswMfRRt6dTy7J-UX13uWLBW8MyZm75PZ4mtkfpoMl4g5OQ6hUUcUcqPbT4802ClLncqhfUonrTxCjOgWGQZeoHfA_COCbV6CQj_Fzapu8PJfG53RZDqXHB9jQ1jN5qXhMXXj0DF_y3BKkt3sv0ZMS4axtxfqpRNkGeZbW5rBQ700bWIcfD2rGHRGyDgpW1XFXRCN4F84oJsPkxzUL6mUgahZ5Kf6usvaaGRt9uheXsfqe3zncXXft7NpYgo6jc6w0B4-M8wz7BiDhV-RvLe6-NpKvSkuPyFpYiG3Xl8kEhIxAR7FGesq39kYdGR3rp2VC6yUpg5n-3CzO58eQaGujeqROpnbcm1xLxFPctmOI5Lu7vK9JHcV3bjf2EcWSVb-VmVyRi9fKziaZWq-QHxojoAZkClvd9kNidvZjHlxuE4Cubw-wnR-LBonmwfif0ABExp0aykK4HelKUznljtLoegVQ5S3CrH4Lu0pE4lB0er5OUSucSdY48QyGsJt2QDWlOlh_HXLky4KnC48S_zLUUW97Z_1houi2sDAYuRKcMl0sejxq4o9rMxXNushgDIGfP5SSBud3azNZId5NY6I3CpWjfVy5DS4UEfgCIJhuTk8e0kxShJpTukI6cvLzEa1XW2-FQ4-frCiYjtGw7i18kiB74ro_zng4OzD0MsSm5BReC-VI4rRAPJvTlZ1c-WF9UdtDelg4wBsWcQ1wT9ZuJHv5qKMs9thSJ7fUd8a6oon6hvpy_bS0mfmztEv7Eup1BrY5BmSRFzWKsAB-n6apH4KZjyBxWRBEMiZdAhtp8ryuy-SR1Oi-7AIU8PIs_eGwNhgzr8KOQq3d7r9IZnv_LovC0fm9Csc-niep9FqVhCZDcIYvizUVz2xKaAgCpH3eYzs4R1CdS2pViT2jTqSI3QR8cWbZSS90mFeArZwinFGWJY4VFuQ75ZsZ-GPXuN3meQfrvDqOzygSfact5QKaP4b-e6dtKl34YvyvXjP0LPj3LPt1qYyTC4MdAsvummHqTPFOoci98NoDYB_PBeztZ0bggqIQKsBpzzuUqR0QKsynFLpnlTiM_sS-0Bcm2TP0JVvSpIuBKz054coC6OG2Owv9utfhmS_p_FydJppd8vKBxUOOoU6iqwQxv60Ccl4zHbysw7Zv5FjNxx9EMjSWvphV0e98AJ1j7H6YF2vxTBoKoHI1o-uWG3ld01vBPTOVs3xU_mBWlKRDZWcFOaDPvkx4MwY4eYfrcrExHCpOxa2KPoDfMkEAKXz9OFMoqPKgeTACCZPS1b0yN0nqu2HptMYaAu2-4nbnumsDuWzWveUX7lfaN5XtB5Pf-GrcgdAF5zIg4E5_dU0QSpUgA07psr0bhDcRcDFrJdLD4DE5SLlS1ChqxCrPjWc5aQ1pxJFphvzFeRnZMOWgZTUS4jtNoveDSjjeUaVfFSW6fTpjm1CV4LDTmwXqbK4GOPIOxSDkyahp_ZpG-n60eOQGYduQyu2IxnA2leVOIHLUppAGXK2h-lnuCJ4eyRQsTt637SK14ZeKi7AJ4vDyPMFjtXbvJJETOK26wUM5IhcAGViSK2GL3GGM_INbAjj7hxymmfS0MBENo4B8ZTQqceekyJ0ECdNlmrqsLskiQTAyNxPyrQg3HkDfOlF2PFIFYePm-HMgRP7bo0YiQ-caesUsdff6EJjCvtZg6Ggd-OSo8Q3UVBRY42q65uO9ljVKoS-z-qLqSckSSITLoCA8sRz_t4vVu_aWMyPelw0sD5ARDd6QYI-lyM7GcUe033DTszZc6EtW-B96LKezGSfC2kTWVyFqbftgSSBP6QC1IsS-wOCBEcfrNGcP-mHGVM9nT8Th7MeQLzMmmqUnooDHnbFlySjwMR0VsV9S8EfO65bOuEtqJ_2z0B3EGlwEhiM4aQuizwsMlpcSZE6740zG_ULDdvEQjrGo9os3PElcA6FiJxHR9djlg_WMnh1fABZleftaO-Xs91IhxzEyqhq2C0P-KJXbrB66bPQ3BUf4BtcetAVw9ddA2RtHoQ6OfUTAioQwREEoirDxBVm1skKynyFP00lTmPgj85FAYBp3_G7ObpuZlZZl9k0QCbNd1ShY0vjOspTEI9JgzLsGcd8THh_e7GavdRCaU80fAEGpMNNMXQf08YicBNuDPfa-11d9vEYpHSMom0ezrMRTCeS4d2gwNRkPYoiPJ1bPic8C2LTl_eSLrOQQ3rXM77Q4kEYQMLkCE6R0mrHRB_tCEHp03GcJULLb8lkpZT9P2GNpn-58rNhGZr_DAZLgHkpcffC29oztzApGDVoknff6N80GXWa3waqLs1krSuJHQdbPNeETdnb7CVlKeK6B0RVQwlLJi1DTrzy3_NhAJI1GmTGtL5l4zcng6wGwXYYYbdjJxbI07uGoQUmVkM0_IuSMYPzBidpxWAZR48b8kLfDEzzyQ_uZOgiZGosHKevK8andacTujLPpyWF-KAg5ioIEcUOBvxbbKWhno71fcOujtRmHc91Q4uXjWJV84y8ZBRR7vW2lxdUkVw1m2Fr7d2dcCZChPWNYMLxMIRzz_fI1bE3b9J9IyfeVUvHPWKRXBYOARb5nAab7_c4QmP3vM2ymkORqtXUBqARirkDo-nL-Eyx192aEk7F_zLvsKpJ61DXKz_SvN-UqNyIxl4KfZuOzo9tCab_C7-y-V13ySyGRHFifYkOquG1iVtNOeuFbpNI6CrbjGyKEiX4HZc0MQmeBgrCI-sZdw9_A4e4ERv4a4RRdkmGXK8zIL4ljpymNvw5b0WCwowSqbzMnaalk2rHdD1liULdRf1PWwUOGBVotBEB_RHxg98KfvkxzqzJ7n8gO_bAOhxhdBJVDLhrZzNJeJ5e34xgD0yjfNoRbaEmPsAb33gscjbZjVf1Ryh_BE1S0yEh4VfpgexFT8nq9XVhz83oy0wpXCZNjx51gRVyKrTmQrwqzfSCKRxKMID9hxbkhq7XOB6FwIGZGb516UCGb2f5DcOW40xJvEk5g7Nc37twVySU8EWI_w05zEGMl2aNKrG3pgO2RpcdmsUdDusp42Sk6BXv1bKE8PgoAoBQYfy6JqNA3lWMm-QmR1MKeRP7xbe3_CjOwqCqdrYYvDco-YmIIniqXMtl0AgjI0EENr0ykoWorHigcS_MBTMTLOTruYiH_J6W_h_9Ps8oenzWBU9a_1Ooq9sfzwCLWdN0S_GhCAMTyudt6elX_p-PPGS-8-9Aq-HF1tMqbxR91Hf8s-iS2ZGbAb1Lu-FSoMiIzPEZsknaiAjvNdQ1EShnwxn9kS37vqenUkVLF2WTgNacXsvcEKn3X20uucgrj_wUti4MMGhLmZPFb-dgP8hkyYhXTTex5dX7dA0yjponl0yp_eRuC8_zgm2Ctg4uKaAfcsfgaOLvPi19tVnGLEwDfLfw36UjuYoxdxbomGT8lUZgVkNvRProejQDyNgOraLErXZsqo9HY0XVfacCPznXKHsEJv2noZHhKLshlePQmDerpY7r3I2khvPy6nVsxYaNrqDgDAmKstN1B2a0AnRgEu0i42Y6cZqKZwmfsKnK83u0DsBgL3sQR_P5eO_g8DtjGUyzdYFq9xx_rJq6LSSh8-pFYSqU3127W-7V8ZtmrENUrWqKdYjrTO22ATiUQ4EKkj2cICD6z5vrJU98yweqHF-Zzf4nNpFviVb9pnDQIaIlERm4CPqryaMwuyqCSA0NhJWPdGGbZzGNBYqGcQmCaxF3lPErwfcZvCilAf2mC8CsM8-b6oynn-wPZb_Bzu7Kwyla89l-HlBDBuLuai3uJ0XDvinwajsFAaVmiYf_YC-YO7QLAGOQiXy2jStTexsLtkHd9JDvsTzowRqNWbnSkORZbhZ9rMNVElgcdNIbE7SQpXVF72QQnV620BvYjVCqQQ-ZvOnTnBk1s8g0UO69Qmv_aazTj6KVp283PYKbcJNpwZdsh8y2I6RXqOO2TbOIPGOknw_nH88kTilT-NKtYzaAJmuxQWQPq9D43_iQs7kbgCS_N8W09SoszVefei4WA_eL4sAI3F1jg4TDHQ0TuYlDhMMNvyd2qFORU-kXX9VaXQVcTwMwKV1JBh3RWlPbj-CaApVyU9rUovRX8wE4QyNxvXYH13wO-xLXYpuULzci9qcGt3H1pxP49ZBSiFTJS4I6PLzZZJ3MImP_DPVToVvb2w7g5yKDJc9VLRpaR7QmFyO9Ps_R4k1rB10jS9pCPXWUfQ7gyU2QkJwUKYUkB-FFTO5D_ErC_jhyDOavkG8z4cv6N1Nl6Bk1HLEabi-YBGllmNfN-SMhaxgk-MiJ_ijfO3OPsEvAc7f66cUzo6cRcHdFy6HiSX5K6cTSmoHH7kwgKqWaf0P1u1_jhqkkblWn-gZcDuRhNEEz34KMqPDiV7g-0QBlHHAiqnERtoMpHwaZzepByemhw5Z3kjfG_VDeZ-JnxBxARpiqWo9Xj-6bx5oxHEIFFCXTGCmRS7hEf7Jp3-gDKgQZ5FbNC3A2tg6pUb9ZQyNorXIS3BRQTlWDcZqwqQOR6AOzmvI62S1khphPO-fIW_3PVR6J9Wi6WFo7D8uznQSQQcCw6FY-7tudsbDzm5ggpC2hdOpkjijLLvNDmuuP4zB9kkn2orIqk2ci5VxuqwvOHrZ2WWB_UsQVZbd0YDvAoLGUlFh2HL1JG8q5iITNJRa4jRatWkQpg6xUuZFDt4_pC3yBmIB8bA3mMzr3Rt8cS_0hdgH-A4-z04r5t2nnV38XbjcQIV2FyjwBK3oZVdOsE8Sj233k-1D-hZM4yJTlK0W5fYHBb3qpD77Bbc8DDbAc8bK6g09r-7jO_qqjIHEHab59RJKPrYunkkausc5D2-zHSqLSR2dFJzuzIV_KtvUr8U4DcM9cicpzb_BlalleQog6PcIsYeq6A0XNfhL7BSZhSF0LcY5ZffdHu14iwakr4rBxxr5pyeZSLiIK2B-HituNWgBBezEW1kqlVBhjbmil2ZNSS5OBReKnWL-DW--V3cAEayOCm1glpNaD-uP50Q1ikSABa8INua5oq5UoneTgA72-kuteCf-Arv64Wyqka2tpI_9m0kZinh5MjMQgGtmo7TOPgP9LcyxAtomzxYu2KyTnBWIwXe9rsBN36apXWQkq0h7H5kdOPClSHKlaffcatKaXzlAVpIulsjq4V_PDWKxFU3iGQ1-PuV3xMpyHz77EsIr5Ei1_vHaIcecb3GZvyd7De5h3doFZULGzJQVFEmUDceHuR7DQ_yLaLYyMGw2S5NIHold1cNLD1LTwoXxYJs8axQ0sbm5us1I7SrH16prkKPm_lMKTmCaVq4ADqULjtEx-hcVk8otNRqtp_E6h8TrtTEPPuOn8SPK7wlgtEXynI4u41Wjzbg3JPyv5nzlSfhwxYe8ljYfl1h7PF0k-6prekmbp50k0PQK_yHk5-CuliJrfxw87ZvYfYOGAX4EwmN1At0B8lhtECg_qfV4RVPaJfDjAyiriBktoZfbjMGeaeODx3NHFYtipyzVZiBS-ZxRVAcAHtAaTpBR34XDeykLvHRSZqqUMjQbUb94V2_w1NkvulKzsSI8cwCMQ7IPbem7abcL_ZW9ludV_EESEVXWnnTgHiBbK9DlZ9Mt--1d74PDc3M5e9bq9h5f1tvOl66wJ9J0GuNhLOI8ni0o2I7Lmxmwvg4oJPpuV1pKs_F4r5mirKQipXR-l1Z_et9gxT1vUaug-Hnc0mdTLH6hvrXt3pT3pQNDcDelvm9ykzJqSiX3JBaeb3DXlKHo_hSHgOjy5Ib08jQIEBUyZKVmSAdphyOasR_o7TH9ICGFlTLXd13G7A69vS6M1_QE_JXwKjBXtUbnHIrbbHh1j6jMrOxfS20-eKTA9QZ6Ml44yukjv1oUz6NxnKMJQsGuBr2YUnBrrLgxkqd4ijktcbBkHMtwsGOw23SfcqIb3rupMTRcLZtlqyfWbChhFYc1bRcU7cMrOGCTVmpwKDMWtteUF2lIF-AN1Mww1OM70DZNMTES1vQBlUhrd8bq3lwqXHZ8J-AFMxfbtm20Si7DEP80ldvdDAINlLVD7qmNhC5m2Pa93Qpc719eGkDqf3MMLapQYi8wzYJGh2PiZdZQnbSllcqBTFRhcNOrcpAKdsbkyRx8MvlRddzxA0vytIivhAwCAbAEERDwku1aKfl3yNllQ';
+  var DEFAULT_SRC = 'https://www.skalelabs.ai/widget.js';
+  // Widgets this page will load; agents only run with the service that made them.
+  var OK = ['https://www.argovaa.com/widget.js', 'https://www.skalelabs.ai/widget.js'];
   var KEY = 'neuzi-agent-test';
   var $ = function (id) { return document.getElementById(id); };
 
   var saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) {}
   var agent = (saved && saved.agent) || DEFAULT_AGENT;
+  var src = (saved && OK.indexOf(saved.src) >= 0 && saved.src) || (saved ? OK[0] : DEFAULT_SRC);
   if (saved) { $('state').textContent = 'pasted'; }
+  var api = new URL(src).origin + '/api/agent-run';
 
-  // Ask the agent service for the agent's name, to show which one is loaded and whether it works here.
-  fetch('https://www.argovaa.com/api/agent-run?agent=' + encodeURIComponent(agent))
+  // Ask the agent service for the agent's name, and send a check to see if it runs on this site.
+  fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, info: true }) })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-    .then(function (a) { $('name').textContent = a.name; })
+    .then(function (a) { $('name').textContent = a.name + ' (' + new URL(src).hostname + ')'; })
     .catch(function () {
       $('name').textContent = 'not recognised';
       $('state').textContent = 'check the code'; $('state').className = 'pill warn';
     });
 
   var s = document.createElement('script');
-  s.src = PROD; s.defer = true; s.setAttribute('data-agent', agent);
+  s.src = src; s.defer = true; s.setAttribute('data-agent', agent);
   document.body.appendChild(s);
 
   $('use').onclick = function () {
     var code = $('code').value;
     var m = code.match(/data-agent="(ag1\.[A-Za-z0-9_-]+)"/) || code.match(/\b(ag1\.[A-Za-z0-9_-]{40,})/);
-    var src = (code.match(/src="([^"]+)"/) || [])[1] || '';
+    var given = (code.match(/src="([^"]+)"/) || [])[1] || '';
     if (!m) { $('msg').textContent = 'Could not find an agent key (it starts with "ag1.") in that code.'; return; }
-    var note = src && src !== PROD ? ' Note: that code points at ' + src + ', which visitors may not be able to load; this page uses www.argovaa.com instead.' : '';
-    try { sessionStorage.setItem(KEY, JSON.stringify({ agent: m[1] })); } catch (e) {}
+    var use = OK.indexOf(given) >= 0 ? given : OK[0];
+    var note = given && use !== given ? ' Note: that code points at ' + given + ', which visitors may not be able to load; this page uses ' + use + ' instead.' : '';
+    try { sessionStorage.setItem(KEY, JSON.stringify({ agent: m[1], src: use })); } catch (e) {}
     $('msg').textContent = 'Loading…' + note;
     setTimeout(function () { location.reload(); }, note ? 2500 : 200);
   };
